@@ -45,37 +45,37 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 * 设备数据状态查询：Server 向 设备发送 JSON 消息, 强制设备端向Server发起一次设备端状态数据上传。 
 
-      ｛cmd:"cs"，token:"%device_secret_token%"｝
+        ｛cmd:"cs"，token:"%device_secret_token%"｝
 
 * 控制命令：Server 向 设备发送 JSON 消息 
 
-      ｛ cmd:"cm", token:"%device_secret_token%"， ％control_name％: "%control_value%", ...｝
+        ｛ cmd:"cm", token:"%device_secret_token%"， ％control_name％: "%control_value%", ...｝
 
 * 设备信息查询：
 
     Server 向 设备发送 JSON 消息 
     
-      ｛ cmd:"dq"，token:"%device_secret_token%"｝
+        ｛ cmd:"dq"，token:"%device_secret_token%"｝
     
     设备端向Server返回 JSON 消息。其中 X_data_type 如： “String”，“Number”， “Boolean”， “JSON” ， “Binary” 等 :
 
-      ｛ 
-      device_id："%device_id%", cmd:"dq"，
-      controls: [
+        ｛ 
+        device_id："%device_id%", cmd:"dq"，
+        controls: [
            { name:"％control_name％", type:"%data_type%"}，
           ｛。。。｝], 
-      events: ["％event_name％", 。。。] 
-      ｝
+        events: ["％event_name％", 。。。] 
+        ｝
 
 * 更新 device_secret_token 
 
     Server 向 设备发送 JSON 消息 
     
-      ｛cmd:"rt", token:"%device_secret_token%"，new_token：“％new_device_secret_token%"｝
+        ｛cmd:"rt", token:"%device_secret_token%"，new_token：“％new_device_secret_token%"｝
         
     Device 收到后，需要向 Server 回复确认
     
-      ｛device_id："%device_id%"，cmd:"rt"，token:"%new_device_secret_token%"｝。
+        ｛device_id："%device_id%"，cmd:"rt"，token:"%new_device_secret_token%"｝。
 
 缩略语
 
