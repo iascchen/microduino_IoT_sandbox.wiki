@@ -2,16 +2,6 @@
 
 we are going to implement some simple IoT senarios.
 
-## Tasks 
-
-* [] 智能车位 
-* [] 智能车位 
-* [] 智能车位 
-* [] 智能车位 
-* [] 智能车位 
-* [] 智能车位 
-* [] 智能车位 
-
 ## Server 与 Device 的通讯协议
 
 Device 接收到 Server 发来的控制消息，产生相应的反馈：
@@ -35,6 +25,15 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈：
 
 ## Details Requirements
 
+## Tasks 
+
+* [] 智能车位 
+* [] 智能车位 
+* [] 智能车位 
+* [] 智能车位 
+* [] 智能车位 
+* [] 智能车位 
+* [] 智能车位 
 ### 智能车位 
 
 采用光纤传感器、wifi模块实现。
