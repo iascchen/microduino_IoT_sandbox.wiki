@@ -1,7 +1,5 @@
 # microduino_IoT_sandbox Protocol
 
-我们打算实现一个 Microduino IoT 沙盘。
-
 ## Wifi网络连接
 
 * 支持 SmartConfig 设置 Wifi 连接方式
