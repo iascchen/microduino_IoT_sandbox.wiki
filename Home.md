@@ -36,9 +36,9 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 * 控制命令：Server 向 设备发送 JSON 消息 ｛cmd:"cm", token:"%device_secret_token%"， "％control_name％": "%control_value%", ...｝
 
-* 控制命令查询：Server 向 设备发送 JSON 消息 ｛cmd:"cq"，token:"%device_secret_token%"｝, 设备端向Server发送JSON消息 ｛device_id="%device_id%", cmd:"cq"，controls: [{ name:"％control_name％", type:"%control_data_type%"}，｛。。。｝] ｝。 control_data_type 如： “String”，“Number” 等。
+* 控制命令查询：Server 向 设备发送 JSON 消息 ｛cmd:"cq"，token:"%device_secret_token%"｝, 设备端向Server发送JSON消息 ｛device_id："%device_id%", cmd:"cq"，controls: [{ name:"％control_name％", type:"%control_data_type%"}，｛。。。｝] ｝。 control_data_type 如： “String”，“Number” 等。
 
-* 更新 device_secret_token ：Server 向 设备发送 JSON 消息 ｛cmd:"rt", token:"%device_secret_token%"，new_tokenew_device_secret_token%"｝，Device 收到后，需要 Server 回复 ｛device_id="%device_id%"，cmd:"rt"，tokenew_device_secret_token%"｝。
+* 更新 device_secret_token ：Server 向 设备发送 JSON 消息 ｛cmd:"rt", token:"%device_secret_token%"，new_tokenew_device_secret_token%"｝，Device 收到后，需要 Server 回复 ｛device_id："%device_id%"，cmd:"rt"，tokenew_device_secret_token%"｝。
 
 缩略语
 
@@ -71,7 +71,7 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 设备端状态上传的例子 ：
 
-    ｛device_id="%device_id%"， using:"true"｝
+    ｛device_id："%device_id%"， using:"true"｝
 
 此设备不需支持 Server 端控制。
 
@@ -88,7 +88,7 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 设备端状态上传的例子 ：
 
-    ｛device_id="%device_id%"， opening:"true／false"｝
+    ｛device_id："%device_id%"， opening:"true／false"｝
     
 此设备支持 Server 端控制。
 
@@ -110,13 +110,13 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 设备端状态上传的例子 ：
 
-    ｛device_id="%device_id%"， opening:"true／false"｝
+    ｛device_id："%device_id%"， opening:"true／false"｝
     
 此设备支持 Server 端控制。
 
 * 接收到｛cmd:"cq"，token:"%device_secret_token%"｝时，返回： 
     
-        ｛device_id="%device_id%", cmd:"cq"，controls: [
+        ｛device_id："%device_id%", cmd:"cq"，controls: [
             { name:"open", type:"boolean"}
             ] ｝
 
@@ -128,7 +128,7 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 * 安防设备，每隔10s向云端报告当前安防状态。
 
-        ｛device_id="%device_id%"，enabled:"true／false"｝
+        ｛device_id："%device_id%"，enabled:"true／false"｝
 
 * 云端控制安防启停。例如，当智能车位为空时，自动认为处于主人离家状态、云端自动启动安防。
 
@@ -138,13 +138,13 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
     设备端报警上传目前仅有 PIR ：
 
-        ｛device_id="%device_id%"，warning:"PIR"｝
+        ｛device_id："%device_id%"，warning:"PIR"｝
     
 此设备支持 Server 端控制。
 
 * 接收到｛cmd:"cq"，token:"%device_secret_token%"｝时，返回： 
     
-        ｛device_id="%device_id%", cmd:"cq"，controls: [
+        ｛device_id："%device_id%", cmd:"cq"，controls: [
             { name:"enable", type:"boolean"}， 
             { name:"warn", type:"boolean"}
             ] ｝
@@ -155,7 +155,7 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 ### 智能红外遥控器
 
-使用 红外发射 实现。模拟与老旧设备操控场景。
+使用 红外发射 实现。模拟与老旧设备操控场景。打开一个小冰箱。
 
 可以接受云端控制。
     
@@ -163,7 +163,7 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 * 接收到｛cmd:"cq"，token:"%device_secret_token%"｝时，返回： 
     
-        ｛device_id="%device_id%", cmd:"cq"，controls: [
+        ｛device_id："%device_id%", cmd:"cq"，controls: [
             { name:"send", type:"number"}
             ] ｝
             
@@ -173,19 +173,52 @@ Device 接收到 Server 发来的控制消息，产生相应的反馈。与 Serv
 
 ### 智能插座
 
-使用 继电器 实现。模拟与老旧设备操控场景。
+使用 继电器 实现。模拟与老旧设备操控场景。打开一个小风扇。
 
 设备端状态上传的例子 ：
 
-    ｛device_id="%device_id%"， powered:"true／false"｝
+    ｛device_id："%device_id%"， powered:"true／false"｝
     
 此设备支持 Server 端控制。
 
 * 接收到｛cmd:"cq"，token:"%device_secret_token%"｝时，返回： 
     
-        ｛device_id="%device_id%", cmd:"cq"，controls: [
+        ｛device_id："%device_id%", cmd:"cq"，controls: [
             { name:"power", type:"boolean"}
             ] ｝
 
 * 当收到 ｛cmd:"cm", token:"%device_secret_token%"， power: "true／false" ｝, 根据 power 值，通断继电器。
 
+### 智能彩虹灯
+
+使用 彩色LED、声音传感器（Mic）、光线传感器 实现。
+
+设备端状态上传的例子 ：
+
+    ｛device_id："%device_id%"， mode:"MO/MF/MR/MV#ffffff/MC#ffffff／ML#ffffff"｝
+    
+此设备支持 Server 端控制。
+
+* 接收到｛cmd:"cq"，token:"%device_secret_token%"｝时，返回： 
+    
+        ｛device_id："%device_id%", cmd:"cq"，controls: [
+            { name:"mode", type:"String"}
+            ] ｝
+
+* 当收到 ｛cmd:"cm", token:"%device_secret_token%"， mode: "MO/MF/MR/MV#ffffff/MC#ffffff／ML#ffffff#threadhold" ｝, 根据 mode 值，设置颜色。MO：OFF，MF：Flash，MR：MRainbow，MV：Voice＃颜色值，MC：Color＃颜色值，ML：Light#颜色值#光强阈值。
+
+### 室内气象站
+
+使用 温湿度、光线、气压、雾霾、有害气体、GPS 传感器实现。
+
+设备端状态上传的例子 ：
+
+    ｛device_id："%device_id%"， temperature：“”，humity:"", lightness:"", pm:"" , posion："" ，gps：“” ｝
+    
+此设备支持 Server 端控制。
+
+* 接收到｛cmd:"cq"，token:"%device_secret_token%"｝时，返回： 
+    
+        ｛device_id："%device_id%", cmd:"cq"，controls: [
+            { name:"setting", type:"Json"}
+            ] ｝
